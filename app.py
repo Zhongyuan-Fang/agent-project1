@@ -3,15 +3,16 @@ import json
 import pandas as pd
 import sqlite3
 import streamlit as st
-from dotenv import load_dotenv
+
 from openai import OpenAI
 
-load_dotenv()
+
 
 client = OpenAI(
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+api_key=st.secrets["DEEPSEEK_API_KEY"],
+base_url="https://api.deepseek.com"
 )
+
 
 # ===================== Skill 函数 =====================
 # Skill2：读取已经采集入库的热点（只读，不采集；采集交给 collect_hot_query.py）
