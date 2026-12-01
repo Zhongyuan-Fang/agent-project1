@@ -1,5 +1,7 @@
-.streamlit/
-__pycache__/
 .env
-*.env
-
+.streamlit/secrets.toml
+*.db
+*.sqlite
+__pycache__/
+*.pyc
+.DS_Store
