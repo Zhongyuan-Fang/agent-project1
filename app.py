@@ -8,9 +8,15 @@ from openai import OpenAI
 
 
 
+# 自动适配 Streamlit 线上密钥 / 本地 .env
+try:
+    api_key = st.secrets["DEEPSEEK_API_KEY"]
+except Exception:
+    api_key = os.getenv("DEEPSEEK_API_KEY")
+
 client = OpenAI(
-api_key=st.secrets["DEEPSEEK_API_KEY"],
-base_url="https://api.deepseek.com"
+    api_key=api_key,
+    base_url="https://api.deepseek.com"
 )
 
 
