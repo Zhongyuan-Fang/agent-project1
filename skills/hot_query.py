@@ -1,12 +1,9 @@
-import sqlite3
-import pandas as pd
-
+# skills/hot_query.py
 def get_hot_queries():
-    conn = sqlite3.connect("hot_query.db")
-    df = pd.read_sql("""
-        SELECT DISTINCT query, normalized_score AS hot_score
-        FROM hot_queries
-        ORDER BY normalized_score DESC
-    """, conn)
-    conn.close()
-    return df.to_dict("records")
+    # 模拟测试数据，不读取数据库
+    return [
+        {"query": "无线降噪耳机", "hot_score": 8.2, "intent_score": 8.6},
+        {"query": "大容量充电宝", "hot_score": 7.5, "intent_score": 7.9},
+        {"query": "轻薄防晒衣", "hot_score": 6.8, "intent_score": 7.2},
+        {"query": "高性能智能手机", "hot_score": 9.1, "intent_score": 8.8}
+    ]
